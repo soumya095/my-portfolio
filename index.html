@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soumya Ranjan Biswal | AI Engineer Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ==================== CUSTOM CURSOR ==================== -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- ==================== PRELOADER ==================== -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-ring"></div>
+            <div class="preloader-ring"></div>
+            <div class="preloader-ring"></div>
+            <span class="preloader-text">LOADING</span>
+        </div>
+    </div>
+
+    <!-- ==================== PARTICLE CANVAS ==================== -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="#home" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>
+                <span class="logo-text">SRB</span>
+                <span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="nav-toggle" id="navToggle">
+                <span class="toggle-bar"></span>
+                <span class="toggle-bar"></span>
+                <span class="toggle-bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MOBILE MENU OVERLAY ==================== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="#home" class="mobile-nav-link" data-index="1">Home</a></li>
+            <li><a href="#about" class="mobile-nav-link" data-index="2">About</a></li>
+            <li><a href="#skills" class="mobile-nav-link" data-index="3">Skills</a></li>
+            <li><a href="#projects" class="mobile-nav-link" data-index="4">Projects</a></li>
+            <li><a href="#experience" class="mobile-nav-link" data-index="5">Experience</a></li>
+            <li><a href="#contact" class="mobile-nav-link" data-index="6">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+        <!-- ==================== HOME / HERO SECTION ==================== -->
+        <section class="hero-section" id="home">
+            <!-- Animated gradient orbs in background -->
+            <div class="hero-bg-elements">
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+                <div class="gradient-orb orb-3"></div>
+                <div class="grid-overlay"></div>
+            </div>
+
+            <div class="hero-container">
+                <div class="hero-content">
+                    <!-- Greeting line -->
+                    <div class="hero-greeting reveal-up" data-delay="0">
+                        <span class="greeting-line"></span>
+                        <span class="greeting-text">Hello, I'm</span>
+                    </div>
+
+                    <!-- Main name with animated gradient -->
+                    <h1 class="hero-name reveal-up" data-delay="1">
+                        <span class="name-line">Soumya Ranjan</span>
+                        <span class="name-line name-highlight">Biswal</span>
+                    </h1>
+
+                    <!-- Animated role typewriter -->
+                    <div class="hero-role reveal-up" data-delay="2">
+                        <span class="role-prefix">I'm a </span>
+                        <span class="typewriter" id="typewriter"></span>
+                        <span class="typewriter-cursor">|</span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="hero-description reveal-up" data-delay="3">
+                        I build intelligent systems using machine learning, deep learning, 
+                        and data-driven technologies. Passionate about solving real-world 
+                        problems with artificial intelligence.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="hero-buttons reveal-up" data-delay="4">
+                        <a href="#projects" class="btn btn-primary">
+                            <span class="btn-content">
+                                <i class="fas fa-rocket"></i>
+                                <span>View Projects</span>
+                            </span>
+                            <span class="btn-glare"></span>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <span class="btn-content">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Contact Me</span>
+                            </span>
+                        </a>
+                    </div>
+
+                    <!-- Scroll indicator -->
+                    <div class="scroll-indicator reveal-up" data-delay="5">
+                        <div class="scroll-mouse">
+                            <div class="scroll-wheel"></div>
+                        </div>
+                        <span class="scroll-text">Scroll Down</span>
+                    </div>
+                </div>
+
+                <!-- Hero visual / abstract graphic -->
+                <div class="hero-visual reveal-right" data-delay="2">
+                    <div class="hero-avatar-wrapper">
+                        <div class="avatar-ring ring-1"></div>
+                        <div class="avatar-ring ring-2"></div>
+                        <div class="avatar-ring ring-3"></div>
+                        <div class="avatar-core">
+                            <div class="avatar-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                        </div>
+                        <!-- Floating tech icons -->
+                        <div class="floating-icon fi-1"><i class="fab fa-python"></i></div>
+                        <div class="floating-icon fi-2"><i class="fas fa-robot"></i></div>
+                        <div class="floating-icon fi-3"><i class="fas fa-database"></i></div>
+                        <div class="floating-icon fi-4"><i class="fas fa-chart-line"></i></div>
+                        <div class="floating-icon fi-5"><i class="fas fa-code"></i></div>
+                        <div class="floating-icon fi-6"><i class="fas fa-microchip"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section class="section about-section" id="about">
+            <div class="section-container">
+                <!-- Section header -->
+                <div class="section-header">
+                    <span class="section-tag reveal-up">// GET TO KNOW ME</span>
+                    <h2 class="section-title reveal-up">
+                        About <span class="text-gradient">Me</span>
+                    </h2>
+                    <div class="section-line reveal-up"></div>
+                </div>
+
+                <div class="about-grid">
+                    <!-- About visual -->
+                    <div class="about-visual reveal-left">
+                        <div class="about-image-frame">
+                            <div class="frame-corner fc-tl"></div>
+                            <div class="frame-corner fc-tr"></div>
+                            <div class="frame-corner fc-bl"></div>
+                            <div class="frame-corner fc-br"></div>
+                            <div class="about-avatar">
+                                <div class="about-avatar-inner">
+                                    <i class="fas fa-user-astronaut"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Stats cards -->
+                        <div class="about-stats">
+                            <div class="stat-card glass-card">
+                                <span class="stat-number" data-count="10">0</span><span class="stat-plus">+</span>
+                                <span class="stat-label">Projects</span>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <span class="stat-number" data-count="5">0</span><span class="stat-plus">+</span>
+                                <span class="stat-label">AI Models</span>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <span class="stat-number" data-count="15">0</span><span class="stat-plus">+</span>
+                                <span class="stat-label">Technologies</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About text content -->
+                    <div class="about-content">
+                        <div class="about-text-block reveal-right">
+                            <p class="about-text">
+                                <span class="highlight-text">Soumya Ranjan Biswal</span> is a Computer Science 
+                                engineering student specializing in <span class="highlight-text">Artificial Intelligence</span>. 
+                                He enjoys building intelligent systems using machine learning, deep learning, 
+                                and data analysis.
+                            </p>
+                        </div>
+                        <div class="about-text-block reveal-right" data-delay="1">
+                            <p class="about-text">
+                                His work focuses on developing <span class="highlight-text">AI-powered applications</span>, 
+                                experimenting with deep learning architectures, and integrating AI models into 
+                                real-world solutions. He works primarily with Python-based ecosystems and has 
+                                experience in <span class="highlight-text">machine learning, computer vision, 
+                                natural language processing</span>, and data analysis.
+                            </p>
+                        </div>
+                        <div class="about-text-block reveal-right" data-delay="2">
+                            <p class="about-text">
+                                He is currently seeking opportunities to apply his skills in AI development, 
+                                collaborate with innovative teams, and build 
+                                <span class="highlight-text">impactful technology solutions</span>.
+                            </p>
+                        </div>
+
+                        <!-- Quick info cards -->
+                        <div class="about-info-cards reveal-right" data-delay="3">
+                            <div class="info-card glass-card">
+                                <i class="fas fa-graduation-cap"></i>
+                                <div>
+                                    <span class="info-label">Specialization</span>
+                                    <span class="info-value">AI & ML</span>
+                                </div>
+                            </div>
+                            <div class="info-card glass-card">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <span class="info-label">Location</span>
+                                    <span class="info-value">India</span>
+                                </div>
+                            </div>
+                            <div class="info-card glass-card">
+                                <i class="fas fa-language"></i>
+                                <div>
+                                    <span class="info-label">Languages</span>
+                                    <span class="info-value">English, Hindi, Odia</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Download CV Button -->
+                        <div class="about-cta reveal-right" data-delay="4">
+                            <a href="#contact" class="btn btn-primary">
+                                <span class="btn-content">
+                                    <i class="fas fa-download"></i>
+                                    <span>Get In Touch</span>
+                                </span>
+                                <span class="btn-glare"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SKILLS SECTION ==================== -->
+        <section class="section skills-section" id="skills">
+            <div class="section-container">
+                <!-- Section header -->
+                <div class="section-header">
+                    <span class="section-tag reveal-up">// MY ARSENAL</span>
+                    <h2 class="section-title reveal-up">
+                        Skills & <span class="text-gradient">Technologies</span>
+                    </h2>
+                    <div class="section-line reveal-up"></div>
+                </div>
+
+                <!-- Skills categories -->
+                <div class="skills-grid">
+                    <!-- Programming Languages -->
+                    <div class="skill-category glass-card reveal-up" data-delay="0">
+                        <div class="skill-category-header">
+                            <div class="skill-icon-wrapper">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="skill-category-title">Programming Languages</h3>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item" data-skill="Python">
+                                <div class="skill-item-icon"><i class="fab fa-python"></i></div>
+                                <span class="skill-item-name">Python</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill="SQL">
+                                <div class="skill-item-icon"><i class="fas fa-database"></i></div>
+                                <span class="skill-item-name">SQL</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill="HTML">
+                                <div class="skill-item-icon"><i class="fab fa-html5"></i></div>
+                                <span class="skill-item-name">HTML</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill="CSS">
+                                <div class="skill-item-icon"><i class="fab fa-css3-alt"></i></div>
+                                <span class="skill-item-name">CSS</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill="JavaScript">
+                                <div class="skill-item-icon"><i class="fab fa-js-square"></i></div>
+                                <span class="skill-item-name">JavaScript</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="70"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Artificial Intelligence -->
+                    <div class="skill-category glass-card reveal-up" data-delay="1">
+                        <div class="skill-category-header">
+                            <div class="skill-icon-wrapper">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="skill-category-title">Artificial Intelligence</h3>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item" data-skill="Machine Learning">
+                                <div class="skill-item-icon"><i class="fas fa-cogs"></i></div>
+                                <span class="skill-item-name">Machine Learning</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill="Deep Learning">
+                                <div class="skill-item-icon"><i class="fas fa-network-wired"></i></div>
+                                <span class="skill-item-name">Deep Learning</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill="Computer Vision">
+                                <div class="skill-item-icon"><i class="fas fa-eye"></i></div>
+                                <span class="skill-item-name">Computer Vision</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill="NLP">
+                                <div class="skill-item-icon"><i class="fas fa-language"></i></div>
+                                <span class="skill-item-name">Natural Language Processing</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+                            </div>
+                            <div class="skill-item" data-skill="Image Segmentation">
+                                <div class="skill-item-icon"><i class="fas fa-th"></i></div>
+                                <span class="skill-item-name">Image Segmentation</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="78"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Python Libraries -->
+                    <div class="skill-category glass-card reveal-up" data-delay="2">
+                        <div class="skill-category-header">
+                            <div class="skill-icon-wrapper">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <h3 class="skill-category-title">Python Libraries</h3>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-table"></i></div>
+                                <span class="skill-item-name">Pandas</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-calculator"></i></div>
+                                <span class="skill-item-name">NumPy</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-project-diagram"></i></div>
+                                <span class="skill-item-name">Scikit-learn</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-fire"></i></div>
+                                <span class="skill-item-name">TensorFlow</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-bolt"></i></div>
+                                <span class="skill-item-name">PyTorch</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-chart-bar"></i></div>
+                                <span class="skill-item-name">Matplotlib</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-camera"></i></div>
+                                <span class="skill-item-name">OpenCV</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="78"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Web Development -->
+                    <div class="skill-category glass-card reveal-up" data-delay="3">
+                        <div class="skill-category-header">
+                            <div class="skill-icon-wrapper">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3 class="skill-category-title">Web Development</h3>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-flask"></i></div>
+                                <span class="skill-item-name">Flask</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-exchange-alt"></i></div>
+                                <span class="skill-item-name">REST APIs</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-server"></i></div>
+                                <span class="skill-item-name">Backend Development</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="72"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="skill-category glass-card reveal-up" data-delay="4">
+                        <div class="skill-category-header">
+                            <div class="skill-icon-wrapper">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h3 class="skill-category-title">Tools & Platforms</h3>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fab fa-git-alt"></i></div>
+                                <span class="skill-item-name">Git</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fab fa-github"></i></div>
+                                <span class="skill-item-name">GitHub</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-laptop-code"></i></div>
+                                <span class="skill-item-name">VS Code</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-book-open"></i></div>
+                                <span class="skill-item-name">Jupyter Notebook</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-item-icon"><i class="fas fa-cloud"></i></div>
+                                <span class="skill-item-name">Google Colab</span>
+                                <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECTS SECTION ==================== -->
+        <section class="section projects-section" id="projects">
+            <div class="section-container">
+                <!-- Section header -->
+                <div class="section-header">
+                    <span class="section-tag reveal-up">// MY WORK</span>
+                    <h2 class="section-title reveal-up">
+                        Featured <span class="text-gradient">Projects</span>
+                    </h2>
+                    <div class="section-line reveal-up"></div>
+                </div>
+
+                <!-- Projects grid -->
+                <div class="projects-grid">
+                    <!-- Project 1: Brain Tumor Detection -->
+                    <div class="project-card glass-card reveal-up" data-delay="0">
+                        <div class="project-card-inner">
+                            <div class="project-image">
+                                <div class="project-image-placeholder">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn" title="View on GitHub" target="_blank">
+                                            <i class="fab fa-github"></i>
+                                        </a>
+                                        <a href="#" class="project-link-btn" title="Live Demo" target="_blank">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <div class="project-category">
+                                    <i class="fas fa-heartbeat"></i>
+                                    <span>Deep Learning / Medical AI</span>
+                                </div>
+                                <h3 class="project-title">Brain Tumor Detection Model</h3>
+                                <p class="project-description">
+                                    Deep learning model that detects brain tumors from MRI images using 
+                                    convolutional neural networks. Achieves high accuracy in classifying 
+                                    tumor presence and type.
+                                </p>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">TensorFlow</span>
+                                    <span class="tech-tag">CNN</span>
+                                    <span class="tech-tag">OpenCV</span>
+                                </div>
+                                <a href="#" class="project-github-btn" target="_blank">
+                                    <i class="fab fa-github"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+
+                    <!-- Project 2: Cancer Image Segmentation -->
+                    <div class="project-card glass-card reveal-up" data-delay="1">
+                        <div class="project-card-inner">
+                            <div class="project-image">
+                                <div class="project-image-placeholder">
+                                    <i class="fas fa-microscope"></i>
+                                </div>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn" title="View on GitHub" target="_blank">
+                                            <i class="fab fa-github"></i>
+                                        </a>
+                                        <a href="#" class="project-link-btn" title="Live Demo" target="_blank">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <div class="project-category">
+                                    <i class="fas fa-th"></i>
+                                    <span>Computer Vision / Segmentation</span>
+                                </div>
+                                <h3 class="project-title">Cancer Image Segmentation</h3>
+                                <p class="project-description">
+                                    AI system for detecting and segmenting cancer affected regions in 
+                                    medical images. Uses advanced image segmentation techniques for 
+                                    precise boundary detection.
+                                </p>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">PyTorch</span>
+                                    <span class="tech-tag">U-Net</span>
+                                    <span class="tech-tag">OpenCV</span>
+                                </div>
+                                <a href="#" class="project-github-btn" target="_blank">
+                                    <i class="fab fa-github"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+
+                    <!-- Project 3: Quiz Web Application -->
+                    <div class="project-card glass-card reveal-up" data-delay="2">
+                        <div class="project-card-inner">
+                            <div class="project-image">
+                                <div class="project-image-placeholder">
+                                    <i class="fas fa-question-circle"></i>
+                                </div>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn" title="View on GitHub" target="_blank">
+                                            <i class="fab fa-github"></i>
+                                        </a>
+                                        <a href="#" class="project-link-btn" title="Live Demo" target="_blank">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <div class="project-category">
+                                    <i class="fas fa-globe"></i>
+                                    <span>Full-Stack / Web Application</span>
+                                </div>
+                                <h3 class="project-title">Quiz Web Application</h3>
+                                <p class="project-description">
+                                    Full-stack Flask web application with quiz functionality, leaderboard 
+                                    system, and API integration. Features user authentication and 
+                                    real-time scoring.
+                                </p>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">Flask</span>
+                                    <span class="tech-tag">REST API</span>
+                                    <span class="tech-tag">SQL</span>
+                                </div>
+                                <a href="#" class="project-github-btn" target="_blank">
+                                    <i class="fab fa-github"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+
+                    <!-- Project 4: Data Analysis Projects -->
+                    <div class="project-card glass-card reveal-up" data-delay="3">
+                        <div class="project-card-inner">
+                            <div class="project-image">
+                                <div class="project-image-placeholder">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="project-overlay">
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn" title="View on GitHub" target="_blank">
+                                            <i class="fab fa-github"></i>
+                                        </a>
+                                        <a href="#" class="project-link-btn" title="Live Demo" target="_blank">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <div class="project-category">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>Data Science / Analytics</span>
+                                </div>
+                                <h3 class="project-title">Data Analysis Projects</h3>
+                                <p class="project-description">
+                                    Exploratory data analysis and visualization using Python and 
+                                    data science libraries. Includes insights extraction, data cleaning, 
+                                    and interactive visualizations.
+                                </p>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">Pandas</span>
+                                    <span class="tech-tag">Matplotlib</span>
+                                    <span class="tech-tag">Seaborn</span>
+                                </div>
+                                <a href="#" class="project-github-btn" target="_blank">
+                                    <i class="fab fa-github"></i>
+                                    <span>View on GitHub</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXPERIENCE SECTION ==================== -->
+        <section class="section experience-section" id="experience">
+            <div class="section-container">
+                <!-- Section header -->
+                <div class="section-header">
+                    <span class="section-tag reveal-up">// MY JOURNEY</span>
+                    <h2 class="section-title reveal-up">
+                        Experience & <span class="text-gradient">Activities</span>
+                    </h2>
+                    <div class="section-line reveal-up"></div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+
+                    <!-- Experience 1 -->
+                    <div class="timeline-item reveal-up" data-delay="0">
+                        <div class="timeline-dot">
+                            <div class="timeline-dot-inner"></div>
+                        </div>
+                        <div class="timeline-content glass-card">
+                            <div class="timeline-badge">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="timeline-header">
+                                <span class="timeline-category">Professional</span>
+                                <h3 class="timeline-title">Campus Ambassador</h3>
+                                <span class="timeline-company">Infotech Solutions</span>
+                            </div>
+                            <p class="timeline-description">
+                                Represented the organization on campus and promoted technology programs 
+                                and initiatives. Coordinated with students and faculty to drive awareness 
+                                and participation in tech events.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">Leadership</span>
+                                <span class="timeline-tag">Marketing</span>
+                                <span class="timeline-tag">Networking</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience 2 -->
+                    <div class="timeline-item reveal-up" data-delay="1">
+                        <div class="timeline-dot">
+                            <div class="timeline-dot-inner"></div>
+                        </div>
+                        <div class="timeline-content glass-card">
+                            <div class="timeline-badge">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div class="timeline-header">
+                                <span class="timeline-category">Events</span>
+                                <h3 class="timeline-title">Event Host</h3>
+                                <span class="timeline-company">College Annual Day</span>
+                            </div>
+                            <p class="timeline-description">
+                                Served as one of the hosts for the college annual day event and 
+                                coordinated with teams during the event. Managed stage presence 
+                                and audience engagement throughout the ceremony.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">Public Speaking</span>
+                                <span class="timeline-tag">Event Management</span>
+                                <span class="timeline-tag">Coordination</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional: Yoga Teacher -->
+                    <div class="timeline-item reveal-up" data-delay="2">
+                        <div class="timeline-dot">
+                            <div class="timeline-dot-inner"></div>
+                        </div>
+                        <div class="timeline-content glass-card">
+                            <div class="timeline-badge">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <div class="timeline-header">
+                                <span class="timeline-category">Personal</span>
+                                <h3 class="timeline-title">Yoga Teacher</h3>
+                                <span class="timeline-company">Personal Wellness</span>
+                            </div>
+                            <p class="timeline-description">
+                                Practices and teaches yoga as part of personal wellness and discipline. 
+                                Combines the focus and mindfulness from yoga practice with the analytical 
+                                thinking required in AI engineering.
+                            </p>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">Wellness</span>
+                                <span class="timeline-tag">Discipline</span>
+                                <span class="timeline-tag">Teaching</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section class="section contact-section" id="contact">
+            <div class="section-container">
+                <!-- Section header -->
+                <div class="section-header">
+                    <span class="section-tag reveal-up">// LET'S CONNECT</span>
+                    <h2 class="section-title reveal-up">
+                        Get In <span class="text-gradient">Touch</span>
+                    </h2>
+                    <div class="section-line reveal-up"></div>
+                    <p class="section-subtitle reveal-up">
+                        I'm always open to discussing AI projects, collaborations, 
+                        or opportunities. Feel free to reach out!
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Cards -->
+                    <div class="contact-cards">
+                        <!-- GitHub Card -->
+                        <a href="https://github.com/soumyaranjanbiswal" target="_blank" 
+                           class="contact-card glass-card reveal-up" data-delay="0">
+                            <div class="contact-card-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="contact-card-info">
+                                <h3>GitHub</h3>
+                                <p>Check out my code & projects</p>
+                                <span class="contact-link-text">
+                                    github.com/soumyaranjanbiswal
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </div>
+                            <div class="contact-card-glow"></div>
+                        </a>
+
+                        <!-- LinkedIn Card -->
+                        <a href="https://linkedin.com/in/soumyaranjanbiswal" target="_blank" 
+                           class="contact-card glass-card reveal-up" data-delay="1">
+                            <div class="contact-card-icon linkedin">
+                                <i class="fab fa-linkedin-in"></i>
+                            </div>
+                            <div class="contact-card-info">
+                                <h3>LinkedIn</h3>
+                                <p>Let's connect professionally</p>
+                                <span class="contact-link-text">
+                                    linkedin.com/in/soumyaranjanbiswal
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </div>
+                            <div class="contact-card-glow"></div>
+                        </a>
+
+                        <!-- Email Card -->
+                        <a href="mailto:soumya@example.com" 
+                           class="contact-card glass-card reveal-up" data-delay="2">
+                            <div class="contact-card-icon email">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-card-info">
+                                <h3>Email</h3>
+                                <p>Drop me a message anytime</p>
+                                <span class="contact-link-text">
+                                    soumya@example.com
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </div>
+                            <div class="contact-card-glow"></div>
+                        </a>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-wrapper glass-card reveal-up" data-delay="2">
+                        <h3 class="form-title">
+                            <i class="fas fa-paper-plane"></i>
+                            Send a Message
+                        </h3>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-group">
+                                <div class="form-field">
+                                    <input type="text" id="name" required placeholder=" ">
+                                    <label for="name">Your Name</label>
+                                    <span class="form-field-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="form-field">
+                                    <input type="email" id="email" required placeholder=" ">
+                                    <label for="email">Your Email</label>
+                                    <span class="form-field-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="form-field">
+                                    <textarea id="message" rows="5" required placeholder=" "></textarea>
+                                    <label for="message">Your Message</label>
+                                    <span class="form-field-line"></span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary form-submit">
+                                <span class="btn-content">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Send Message</span>
+                                </span>
+                                <span class="btn-glare"></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Footer top -->
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo">
+                        <span class="logo-bracket">&lt;</span>
+                        <span class="logo-text">SRB</span>
+                        <span class="logo-bracket">/&gt;</span>
+                    </a>
+                    <p class="footer-tagline">
+                        Building intelligent systems with AI & Machine Learning
+                    </p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/soumyaranjanbiswal" target="_blank" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/soumyaranjanbiswal" target="_blank" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="mailto:soumya@example.com" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer divider -->
+            <div class="footer-divider"></div>
+
+            <!-- Footer bottom -->
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    &copy; <span id="currentYear"></span> Soumya Ranjan Biswal. 
+                    Crafted with <i class="fas fa-heart" style="color: #ff4757;"></i> and AI.
+                </p>
+                <p class="footer-note">
+                    Designed & Built with Pure HTML, CSS & JavaScript
+                </p>
+            </div>
+        </div>
+
+        <!-- Animated footer background -->
+        <div class="footer-bg-animation">
+            <div class="footer-orb footer-orb-1"></div>
+            <div class="footer-orb footer-orb-2"></div>
+        </div>
+    </footer>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button class="back-to-top" id="backToTop" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
